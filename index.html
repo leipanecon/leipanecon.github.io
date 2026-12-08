@@ -462,11 +462,57 @@
         </ul>
       </section>
 
+      
+      <!-- ========== 证书展示模块 (新增) ========== -->
+        <div class="cert-card">
+          <img 
+            src="wiley-aep-editor-cert.jpg" 
+            alt="Wiley Editor appointment certificate for Australian Economic Papers"
+            class="cert-thumbnail"
+            id="certThumbnail"
+          >
+          <div class="cert-caption">
+            Editor appointment certificate, <em>Australian Economic Papers</em> (Wiley), December 2026
+          </div>
+        </div>
+      </section>
+      
+
       <footer class="page-footer">
         Last update: 2026/12/8
       </footer>
 
     </main>
   </div>
+
+  <!-- ========== 灯箱容器 (新增) ========== -->
+  <div class="cert-lightbox" id="certLightbox">
+    <img src="wiley-aep-editor-cert.jpg" alt="Full-size Wiley Editor appointment certificate">
+  </div>
+
+  <!-- ========== 灯箱交互脚本 (新增) ========== -->
+  <script>
+    const thumb = document.getElementById('certThumbnail');
+    const lightbox = document.getElementById('certLightbox');
+
+    // 点击缩略图打开灯箱
+    thumb.addEventListener('click', () => {
+      lightbox.classList.add('active');
+    });
+
+    // 点击灯箱背景关闭
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+    });
+
+// ESC 键关闭
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        lightbox.classList.remove('active');
+      }
+    });
+  </script>
+
+    
 </body>
 </html>
