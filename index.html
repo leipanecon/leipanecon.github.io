@@ -267,6 +267,63 @@
       font-style: italic;
     }
 
+
+    /* ========== Certificate Row: Left text, right image ========== */
+.cert-row {
+  margin-top: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 18px;
+  align-items: center;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.cert-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(29, 39, 51, .1);
+}
+
+.cert-text p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.cert-media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* 证书缩略图缩减为当前视觉约 25%，并与该行链接文字宽度对齐 */
+.cert-thumbnail {
+  width: 220px;
+  max-width: 220px;
+  height: auto;
+  border-radius: 8px;
+  cursor: zoom-in;
+  display: block;
+  box-shadow: 0 1px 3px rgba(29, 39, 51, .08), 0 4px 12px rgba(29, 39, 51, .06);
+}
+
+.cert-caption {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.45;
+}
+
+
+    
+
     /* ============ Responsive ============ */
     @media (max-width: 880px) {
       .wrapper {
@@ -463,19 +520,30 @@
       </section>
 
       
-      <!-- ========== 证书展示模块 (新增) ========== -->
-        <div class="cert-card">
-          <img 
-            src="AEP_26.png" 
-            alt="Wiley Editor appointment certificate for Australian Economic Papers"
-            class="cert-thumbnail"
-            id="certThumbnail"
-          >
-          <div class="cert-caption">
-            Editor appointment certificate, <em>Australian Economic Papers</em> (Wiley), December 2026
-          </div>
-        </div>
-      </section>
+      <!-- ========== 证书展示模块：左文右图 ========== -->
+<div class="cert-row">
+  <div class="cert-text">
+    <p>
+      I hold an editorial appointment as Associate Editor of
+      <a href="https://onlinelibrary.wiley.com/journal/14678454" target="_blank" rel="noopener noreferrer">
+        <em>Australian Economic Papers</em>
+      </a>
+      (Wiley). The certificate on the right confirms this appointment.
+    </p>
+  </div>
+
+  <div class="cert-media">
+    <img 
+      src="wiley-aep-editor-cert.jpg" 
+      alt="Wiley Editor appointment certificate for Australian Economic Papers"
+      class="cert-thumbnail"
+      id="certThumbnail"
+    >
+    <div class="cert-caption">
+      Editor appointment certificate, <em>Australian Economic Papers</em> (Wiley), December 2026
+    </div>
+  </div>
+  
       
 
       <footer class="page-footer">
@@ -484,6 +552,8 @@
 
     </main>
   </div>
+
+  
 
   <!-- ========== 灯箱容器 (新增) ========== -->
   <div class="cert-lightbox" id="certLightbox">
