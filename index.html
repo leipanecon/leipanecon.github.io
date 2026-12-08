@@ -336,6 +336,10 @@
       .identity h1 { margin-top: 16px; }
       nav.main-nav ul { display: flex; flex-wrap: wrap; gap: 4px; }
       nav.main-nav a { padding: 7px 12px; }
+      /* 移动端证书改为上下布局 */
+  .cert-row {
+    grid-template-columns: 1fr;
+  }
     }
 
     @media (prefers-reduced-motion: reduce) {
