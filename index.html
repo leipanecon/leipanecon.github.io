@@ -257,6 +257,80 @@
       background: var(--navy);
     }
 
+    /* ========== Certificate Row: Left text, right image ========== */
+    .cert-row {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 24px;
+      align-items: center;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .cert-row:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(29, 39, 51, .1);
+    }
+
+    .cert-text p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .cert-media {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* 强制锁定缩略图尺寸，确保布局稳定 */
+    .cert-thumbnail {
+      width: 220px !important;
+      max-width: 220px !important;
+      height: auto;
+      border-radius: 8px;
+      cursor: zoom-in;
+      display: block;
+      box-shadow: 0 1px 3px rgba(29, 39, 51, .08), 0 4px 12px rgba(29, 39, 51, .06);
+    }
+
+    .cert-caption {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.45;
+    }
+
+    /* ========== Lightbox 灯箱样式 ========== */
+    .cert-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(29, 39, 51, .92);
+      z-index: 9999;
+      padding: 40px 24px;
+      box-sizing: border-box;
+      cursor: zoom-out;
+      align-items: center;
+      justify-content: center;
+    }
+    .cert-lightbox.active { display: flex; }
+    .cert-lightbox img {
+      max-width: 92vw;
+      max-height: 90vh;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+    }
+
     /* Footer */
     footer.page-footer {
       margin-top: 48px;
@@ -266,63 +340,6 @@
       color: var(--muted);
       font-style: italic;
     }
-
-
-    /* ========== Certificate Row: Left text, right image ========== */
-.cert-row {
-  margin-top: 22px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: var(--shadow);
-  display: grid;
-  grid-template-columns: 1fr 220px;
-  gap: 18px;
-  align-items: center;
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-
-.cert-row:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(29, 39, 51, .1);
-}
-
-.cert-text p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--ink);
-}
-
-.cert-media {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-/* 证书缩略图缩减为当前视觉约 25%，并与该行链接文字宽度对齐 */
-.cert-thumbnail {
-  width: 220px;
-  max-width: 220px;
-  height: auto;
-  border-radius: 8px;
-  cursor: zoom-in;
-  display: block;
-  box-shadow: 0 1px 3px rgba(29, 39, 51, .08), 0 4px 12px rgba(29, 39, 51, .06);
-}
-
-.cert-caption {
-  margin-top: 8px;
-  font-size: 12px;
-  color: var(--muted);
-  font-style: italic;
-  line-height: 1.45;
-}
-
-
-    
 
     /* ============ Responsive ============ */
     @media (max-width: 880px) {
@@ -336,10 +353,15 @@
       .identity h1 { margin-top: 16px; }
       nav.main-nav ul { display: flex; flex-wrap: wrap; gap: 4px; }
       nav.main-nav a { padding: 7px 12px; }
+      
       /* 移动端证书改为上下布局 */
-  .cert-row {
-    grid-template-columns: 1fr;
-  }
+      .cert-row {
+        grid-template-columns: 1fr;
+      }
+      .cert-thumbnail {
+        width: 100% !important;
+        max-width: 280px !important;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -521,34 +543,32 @@
             policy options that can support Ghana in its pursuit of sustainable growth.
           </li>
         </ul>
+
+        <!-- 证书展示模块：左文右图 -->
+        <div class="cert-row">
+          <div class="cert-text">
+            <p>
+              It is an honour to serve as Associate Editor of
+              <a href="https://onlinelibrary.wiley.com/journal/14678454" target="_blank" rel="noopener noreferrer">
+                <em>Australian Economic Papers</em>
+              </a>
+              (Wiley), contributing to the editorial stewardship of the journal.
+            </p>
+          </div>
+          <div class="cert-media">
+            <img 
+              src="AEP_26.png" 
+              alt="Wiley Editor appointment certificate for Australian Economic Papers"
+              class="cert-thumbnail"
+              id="certThumbnail"
+            >
+            <div class="cert-caption">
+              Editor appointment certificate<br>
+              <em>Australian Economic Papers</em>, Dec 2026
+            </div>
+          </div>
+        </div>
       </section>
-
-      
-      <!-- ========== 证书展示模块：左文右图 ========== -->
-<div class="cert-row">
-  <div class="cert-text">
-    <p>
-      I hold an editorial appointment as Associate Editor of
-      <a href="https://onlinelibrary.wiley.com/journal/14678454" target="_blank" rel="noopener noreferrer">
-        <em>Australian Economic Papers</em>
-      </a>
-      (Wiley), contributing to the editorial stewardship of the journal.
-    </p>
-  </div>
-
-  <div class="cert-media">
-    <img 
-      src="AEP_26.png" 
-      alt="Wiley Editor appointment certificate for Australian Economic Papers"
-      class="cert-thumbnail"
-      id="certThumbnail"
-    >
-    <div class="cert-caption">
-      Editor appointment certificate, <em>Australian Economic Papers</em> (Wiley), December 2026
-    </div>
-  </div>
-  </div>
-      
 
       <footer class="page-footer">
         Last update: 2026/12/8
@@ -557,16 +577,12 @@
     </main>
   </div>
 
-  
-
-  <!--
-  <!-- ========== 灯箱容器 (新增) ========== -->
+  <!-- 灯箱容器 -->
   <div class="cert-lightbox" id="certLightbox">
-    <img src="AEP_26.png" alt="Wiley Editor appointment certificate">
+    <img src="AEP_26.png" alt="Full-size Wiley Editor appointment certificate">
   </div>
-  -->
 
-  <!-- ========== 灯箱交互脚本 (新增) ========== -->
+  <!-- 灯箱交互脚本 -->
   <script>
     const thumb = document.getElementById('certThumbnail');
     const lightbox = document.getElementById('certLightbox');
@@ -581,14 +597,13 @@
       lightbox.classList.remove('active');
     });
 
-// ESC 键关闭
+    // ESC 键关闭
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         lightbox.classList.remove('active');
       }
     });
   </script>
-
     
 </body>
 </html>
